@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FJ Dumpp - Profile</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;}
+html, body{background:#ffffff;color:#000000;}
+
+/* === PROFILE PAGE === */
+.profile-page{position:relative;max-width:600px;margin:0 auto;padding:20px 20px 40px 20px;background:#ffffff;min-height:100vh;}
+.cover-photo{width:100%;display:flex;align-items:center;justify-content:center;padding:10px 0 20px 0;}
+.meta-logo-img{width:160px;height:auto;}
+
+.profile-info{padding:0;background:#ffffff;}
+.profile-pic{width:168px;height:168px;border-radius:50%;border:4px solid white;margin:0 0 16px 0;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,0.1);cursor:pointer;}
+.profile-pic img{width:100%;height:100%;object-fit:cover;}
+#fileInput{display:none;}
+
+.profile-name{font-size:32px;font-weight:bold;margin:0 0 12px 0;color:#000000;}
+.profile-bio{font-size:15px;line-height:1.8;margin-bottom:24px;color:#000000;}
+
+.action-buttons{display:flex;gap:12px;margin-bottom:24px;}
+.btn-dashboard{background:#1877f2;color:#ffffff;border:none;padding:10px 16px;border-radius:6px;font-size:15px;font-weight:bold;cursor:pointer;flex:1;}
+.btn-create{background:#e4e6eb;color:#000000;border:none;padding:10px 16px;border-radius:6px;font-size:15px;font-weight:bold;cursor:pointer;flex:1;}
+
+.tabs{display:flex;border-bottom:1px solid #ddd;margin-bottom:20px;}
+.tab{padding:10px 16px;font-size:15px;font-weight:bold;cursor:pointer;color:#65676B;}
+.tab.active{color:#1877f2;border-bottom:3px solid #1877f2;}
+
+.personal-details{padding:0;background:#ffffff;margin-bottom:24px;transition:opacity 0.3s ease;}
+.personal-details h3{font-size:20px;margin-bottom:16px;font-weight:bold;color:#000000;}
+.detail-row{display:flex;align-items:center;gap:14px;margin-bottom:14px;font-size:17px;color:#000000;}
+.detail-icon{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;color:#65676B;font-size:20px;flex-shrink:0;}
+
+/* === FB HEADER === */
+.fb-header-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.fb-wordmark{font-size:28px;font-weight:600;color:#1877f2;}
+.help-link{font-size:16px;color:#050505;}
+
+/* === LOADING STATE — WALANG TEXT === */
+.loading-box{position:absolute;top:320px;left:0;right:0;background:#ffffff;padding:40px 20px;z-index:10;display:none;text-align:center;}
+.spinner{width:40px;height:40px;border:3px solid #e4e6eb;border-top-color:#1877f2;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* === SUCCESS MESSAGE — TATAKIP SA PERSONAL DETAILS, KUSANG AANGAT === */
+.success-box{position:absolute;top:320px;left:0;right:0;background:#ffffff;padding:30px 20px;z-index:20;display:none;animation:slideUp 0.6s ease-out;}
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.success-icon{text-align:center;margin-bottom:12px;}
+.success-icon svg{width:40px;height:40px;fill:#42B72A;}
+.success-title{font-size:24px;font-weight:600;text-align:center;margin-bottom:8px;color:#1c1e21;}
+.success-subtitle{font-size:16px;text-align:center;margin-bottom:24px;color:#65676B;}
+.success-content h3{font-size:17px;font-weight:bold;margin-bottom:8px;color:#1c1e21;}
+.success-content p{font-size:15px;line-height:1.6;color:#1c1e21;margin-bottom:8px;}
+.success-content a{color:#1877f2;text-decoration:none;}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ==============================================
+📌 DITO MO PAPALITAN ANG IMGUR LINK!
+Palitan mo lang yung link sa ibaba
+============================================== -->
+<script>
+const CONFIG = {
+  // 👇 ITO LANG ANG PAPALITAN MO 👇
+  profilePhotoLink: "https://i.imgur.com/Kkq16dY.jpeg",
+  
+  fullName: "FJ Dumpp",
+  bioText: "INGAT SA POSER KO ETO LANG LEGIT ACC KO 1 of 1",
+  homeTown: "Tanauan, Batangas",
+  currentCity: "Tanauan, Batangas",
+  relationshipStatus: "Single",
+  work: "Digital Creator",
+  school: "Not specified",
+  birthDate: "September 13, 2011"
+};
+</script>
+<!-- ==============================================
+📌 TAPOS NA! YUNG NASA TAAS LANG ANG BABAGUHIN MO
+============================================== -->
+
+<div class="profile-page">
+  <div class="cover-photo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg" alt="Meta Logo" class="meta-logo-img">
+  </div>
+
+  <div class="profile-info">
+    <div class="profile-pic" id="profilePicBox" title="Tap to change profile picture">
+      <img id="profileImg" src="" alt="Profile Photo">
+    </div>
+    <input type="file" id="fileInput" accept="image/*">
+    
+    <h1 class="profile-name" id="profileName"></h1>
+    <p class="profile-bio" id="profileBio"></p>
+
+    <div class="action-buttons">
+      <button class="btn-dashboard">Dashboard</button>
+      <button class="btn-create">+ Create</button>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active">All</div>
+      <div class="tab">Reels</div>
+      <div class="tab">Photos</div>
+      <div class="tab">Events</div>
+    </div>
+  </div>
+
+  <div class="personal-details" id="personalDetails">
+    <h3>Personal information</h3>
+    <div class="detail-row">
+      <i class="detail-icon fa-solid fa-briefcase"></i>
+      <span id="detailWork"></span>
+    </div>
+    <div class="detail-row">
+      <i class="detail-icon fa-solid fa-graduation-cap"></i>
+      <span id="detailSchool"></span>
+    </div>
+    <div class="detail-row">
+      <i class="detail-icon fa-solid fa-house"></i>
+      <span id="detailHome"></span>
+    </div>
+    <div class="detail-row">
+      <i class="detail-icon fa-solid fa-location-dot"></i>
+      <span id="detailCity"></span>
+    </div>
+    <div class="detail-row">
+      <i class="detail-icon fa-solid fa-heart"></i>
+      <span id="detailStatus"></span>
+    </div>
+    <div class="detail-row">
+      <i class="detail-icon fa-solid fa-cake-candles"></i>
+      <span id="detailBirthDate"></span>
+    </div>
+  </div>
+
+  <div class="fb-header-row">
+    <span class="fb-wordmark">facebook</span>
+    <span class="help-link">Help</span>
+  </div>
+
+  <!-- ⏳ LOADING — WALANG TEXT -->
+  <div class="loading-box" id="loadingBox">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- ✅ SUCCESS — TATAKIP SA PERSONAL DETAILS, KUSANG AANGAT -->
+  <div class="success-box" id="successBox">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+    </div>
+    <h2 class="success-title">You're back on Facebook</h2>
+    <p class="success-subtitle">Your account is no longer suspended.</p>
+    
+    <div class="success-content">
+      <h3>What this means</h3>
+      <p>We reviewed your account and found that it does follow our <a href="#">Community Standards on account integrity</a>.</p>
+      <p>We're sorry you couldn't use Facebook while your account was suspended. Sometimes we need to take precautions to help keep everyone on Facebook safe.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+window.onload = function(){
+  document.getElementById('profileImg').src = CONFIG.profilePhotoLink;
+  document.getElementById('profileName').textContent = CONFIG.fullName;
+  document.getElementById('profileBio').textContent = CONFIG.bioText;
+  document.getElementById('detailWork').textContent = CONFIG.work;
+  document.getElementById('detailSchool').textContent = CONFIG.school;
+  document.getElementById('detailHome').textContent = `From ${CONFIG.homeTown}`;
+  document.getElementById('detailCity').textContent = `Lives in ${CONFIG.currentCity}`;
+  document.getElementById('detailStatus').textContent = CONFIG.relationshipStatus;
+  document.getElementById('detailBirthDate').textContent = CONFIG.birthDate;
+
+  setTimeout(function(){
+    document.getElementById('loadingBox').style.display = 'block';
+    document.getElementById('personalDetails').style.opacity = '0.15';
+  }, 500);
+
+  setTimeout(function(){
+    document.getElementById('loadingBox').style.display = 'none';
+    document.getElementById('successBox').style.display = 'block';
+    document.getElementById('personalDetails').style.opacity = '0.15';
+  }, 5000);
+};
+
+const profilePicBox = document.getElementById('profilePicBox');
+const fileInput = document.getElementById('fileInput');
+const profileImg = document.getElementById('profileImg');
+
+profilePicBox.addEventListener('click', function(){
+  fileInput.click();
+});
+
+fileInput.addEventListener('change', function(e){
+  const file = e.target.files[0];
+  if(file){
+    profileImg.src = URL.createObjectURL(file);
+  }
+});
+</script>
+
+</body>
+</html>
